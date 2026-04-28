@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group 'com.example'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    springVersion = '6.1.6'
+    thymeleafVersion = '3.1.2.RELEASE'
+    hibernateValidatorVersion = '8.0.1.Final'
+    junitVersion = '5.13.2'
+}
+
+java {
+    // Compile with current JDK, but target Java 17 bytecode/API for Spring 6+ and Tomcat 10.
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+war {
+    archiveFileName = 'practice_003.war'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+dependencies {
+    compileOnly('jakarta.servlet:jakarta.servlet-api:6.1.0')
+
+    implementation("org.springframework:spring-webmvc:${springVersion}")
+    implementation("org.thymeleaf:thymeleaf-spring6:${thymeleafVersion}")
+
+    implementation("org.hibernate.validator:hibernate-validator:${hibernateValidatorVersion}")
+
+    testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
+}
+
+test {
+    useJUnitPlatform()
+}

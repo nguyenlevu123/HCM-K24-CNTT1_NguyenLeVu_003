@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${mode == 'create' ? 'Thêm nhân viên' : 'Cập nhật nhân viên'}">Nhân viên</title>
+    <link rel="stylesheet" th:href="@{/assets/css/app.css}"/>
+</head>
+<body>
+<div class="container form-page">
+    <h1 th:text="${mode == 'create' ? 'Thêm nhân viên' : 'Cập nhật nhân viên'}">Thêm nhân viên</h1>
+
+    <p class="message" th:if="${toast}" th:text="${toast}">Thông báo</p>
+
+    <form th:object="${employeeForm}"
+          th:action="@{${mode == 'create' ? '/employees' : '/employees/' + employeeForm.id}}"
+          method="post">
+
+        <input type="hidden" th:if="${mode != 'create'}" name="q" th:value="${q}"/>
+        <input type="hidden" th:if="${mode != 'create'}" name="sort" th:value="${sort}"/>
+        <input type="hidden" th:if="${mode != 'create'}" name="dir" th:value="${dir}"/>
+
+        <label for="fullName">Họ tên</label>
+        <input id="fullName"
+               type="text"
+               th:field="*{fullName}"
+               required
+               minlength="5"
+               maxlength="100"
+               pattern="^[^0-9]+$"
+               title="Họ tên từ 5 đến 100 ký tự và không được chứa số"/>
+
+        <label for="position">Chức vụ</label>
+        <select id="position" th:field="*{position}" required>
+            <option value="">-- Chọn chức vụ --</option>
+            <option th:each="position : ${positions}"
+                    th:value="${position}"
+                    th:text="${position}">Nhân viên</option>
+        </select>
+
+        <label for="salary">Lương (triệu VND)</label>
+        <input id="salary"
+               type="number"
+               min="3.0"
+               max="100.0"
+               step="0.1"
+               th:field="*{salary}"
+               required
+               title="Lương phải từ 3.0 đến 100.0 triệu"/>
+
+        <label for="hireDate">Ngày vào làm</label>
+        <input id="hireDate"
+               type="date"
+               th:field="*{hireDate}"
+               required/>
+
+        <label for="email">Email</label>
+        <input id="email"
+               type="email"
+               th:field="*{email}"
+               required
+               title="Nhập đúng định dạng email"/>
+
+        <div class="form-actions">
+            <button type="submit" th:text="${mode == 'create' ? 'Lưu' : 'Cập nhật'}">Lưu</button>
+            <a th:if="${mode == 'create'}" th:href="@{/employees}">Quay lại</a>
+
+            <a th:if="${mode != 'create'}"
+               th:href="@{/employees(q=${q},sort=${sort},dir=${dir})}">Quay lại</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
